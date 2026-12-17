@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+prank_qr_code.png
+.vercel
