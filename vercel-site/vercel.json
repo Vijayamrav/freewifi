@@ -1,7 +1,6 @@
 {
   "version": 2,
-  "public": true,
-  "routes": [
-    { "src": "/(.*)", "dest": "/public/$1" }
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/$1" }
   ]
 }
