@@ -3,25 +3,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free WiFi</title>
+  <title>Connecting to WiFi...</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
-      background: #000;
+      background: #f2f2f7;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
       padding: 20px;
     }
-    img {
+
+    /* ── LOADING SCREEN ── */
+    #loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .wifi-icon {
+      font-size: 64px;
+      animation: wifipulse 1s infinite alternate;
+    }
+    @keyframes wifipulse {
+      from { opacity: 1;  transform: scale(1);    }
+      to   { opacity: 0.5; transform: scale(0.95); }
+    }
+
+    .loader-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      text-align: center;
+    }
+    .loader-sub {
+      font-size: 0.95rem;
+      color: #6e6e73;
+      text-align: center;
+      margin-top: -18px;
+    }
+
+    /* progress bar track */
+    .bar-track {
+      width: 100%;
+      height: 6px;
+      background: #d1d1d6;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    /* animated fill */
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #34c759;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: #8e8e93;
+      text-align: center;
+    }
+
+    /* ── PRANK SCREEN ── */
+    #prank {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background: #000;
+      min-height: 100vh;
+      width: 100%;
+      padding: 20px;
+      justify-content: center;
+    }
+
+    #prank img {
       max-width: 92vw;
       max-height: 70vh;
       border-radius: 10px;
     }
-    p {
+
+    #prank p {
       color: #ffffff;
       font-size: clamp(1.2rem, 5vw, 2rem);
       margin-top: 28px;
@@ -31,7 +101,55 @@
   </style>
 </head>
 <body>
-  <img src="/prank.jpg" alt="😂">
-  <p>recharge chesuko ra puka 😂</p>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="wifi-icon">📶</div>
+    <div class="loader-title">Connecting to Free WiFi</div>
+    <div class="loader-sub">CafeGuest_5G</div>
+    <div class="bar-track">
+      <div class="bar-fill" id="bar"></div>
+    </div>
+    <div class="status-text" id="statusText">Scanning for network...</div>
+  </div>
+
+  <!-- PRANK SCREEN -->
+  <div id="prank">
+    <img src="/prank.jpg" alt="😂">
+    <p>recharge chesuko ra puka 😂</p>
+  </div>
+
+  <script>
+    const bar        = document.getElementById('bar');
+    const statusText = document.getElementById('statusText');
+    const loader     = document.getElementById('loader');
+    const prank      = document.getElementById('prank');
+
+    const steps = [
+      { pct: 15, text: 'Scanning for network...',       delay: 300  },
+      { pct: 35, text: 'Network found. Authenticating...', delay: 600 },
+      { pct: 55, text: 'Verifying credentials...',      delay: 500  },
+      { pct: 75, text: 'Obtaining IP address...',       delay: 450  },
+      { pct: 90, text: 'Almost there...',               delay: 400  },
+      { pct: 100, text: 'Connected!',                   delay: 350  },
+    ];
+
+    let elapsed = 0;
+    steps.forEach(step => {
+      elapsed += step.delay;
+      setTimeout(() => {
+        bar.style.width = step.pct + '%';
+        statusText.textContent = step.text;
+      }, elapsed);
+    });
+
+    // reveal prank after all steps + small pause
+    setTimeout(() => {
+      loader.style.display = 'none';
+      document.body.style.background = '#000';
+      prank.style.display = 'flex';
+    }, elapsed + 500);
+  </script>
+
 </body>
 </html>
